@@ -1,0 +1,22 @@
+name: "Signup Flow"
+description: "Tests the user signup flow end to end"
+baseUrl: "https://example.com"
+timeout: 30
+steps:
+  - action: navigate
+    url: "https://example.com/signup"
+  - action: fill
+    selector: "input[name=email]"
+    value: "test@example.com"
+  - action: fill
+    selector: "input[name=password]"
+    value: "SecurePass123!"
+  - action: click
+    selector: "button[type=submit]"
+  - action: assert_url
+    contains: "/dashboard"
+  - action: assert_visible
+    selector: ".welcome-banner"
+  - action: assert_text
+    selector: "h1"
+    contains: "Welcome"
